@@ -882,7 +882,8 @@ const mid = (m, i, ft) => { const [n, d] = m[i], nx = m[i + 1]; if (smooth && nx
 function pose(p) {
   if (tick - pkT < 9 && p.me && (p.st == 'idle' || p.st == 'walk') && A[ck + '/crouchatk_3']) return 'crouchatk_3';
   if (MOVES[p.st]) return mid(MOVES[p.st], Math.min(p.i, MOVES[p.st].length - 1), p.ft);
-  switch (p.st) { case 'walk': return flow('walk', tick, 8, 6); case 'run': if (JB()?.p == 'pedal' && A['jwu/pedA_1']) return 'pedA_' + (1 + (tick / 4 | 0) % 4); return flow('run', tick, 6, 5); case 'guard': return 'guardhit_2'; case 'back': return 'backstep_' + (p.t < 3 ? 1 : p.t < 10 ? 2 : p.t < 17 ? 3 : 4); case 'hurt': return 'hitreact_1'; case 'fall': return p.z > 0 ? 'falldown_1' : 'falldown_8'; case 'wake': return 'getup_' + clamp(1 + p.t / 4 | 0, 1, 8);
+  if (JB()?.p == 'pedal' && A['jwu/pedA_1']) { const s = p.st; if (s == 'idle') return 'pedA_3'; if (s == 'walk') return 'pedA_' + (1 + (tick / 7 | 0) % 4); if (s == 'run') return 'pedA_' + (1 + (tick / 4 | 0) % 4); if (s == 'jump') return p.vz > 0 ? 'pedB_2' : 'pedB_3'; }
+  switch (p.st) { case 'walk': return flow('walk', tick, 8, 6); case 'run': return flow('run', tick, 6, 5); case 'guard': return 'guardhit_2'; case 'back': return 'backstep_' + (p.t < 3 ? 1 : p.t < 10 ? 2 : p.t < 17 ? 3 : 4); case 'hurt': return 'hitreact_1'; case 'fall': return p.z > 0 ? 'falldown_1' : 'falldown_8'; case 'wake': return 'getup_' + clamp(1 + p.t / 4 | 0, 1, 8);
     case 'jump': return 'jump_' + (p.vz > 4 ? 2 : p.vz > 0 ? 3 : p.vz > -3 ? 4 : 5); case 'jatk': return 'jumpatk_' + (p.at < 3 ? 1 : p.at < 13 ? 2 : 3); } return flow('idle', tick, 8, 'pyohsbhmhhwu'.includes(p.k) ? 15 : 9);
 }
 function epose(e) {
