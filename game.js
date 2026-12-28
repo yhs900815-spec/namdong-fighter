@@ -1255,7 +1255,7 @@ function baseBar() { if (!uim) { g.fillStyle = '#15131b'; g.fillRect(0, 360, 640
 function selBar() { g.fillStyle = '#0b0a10'; g.fillRect(0, 360, 640, 48); if (uim) { g.drawImage(uim, 0, 16, 52, 46, 0, 360, 52, 48); for (let x = 0; x < 640; x += 40) g.drawImage(uim, 570, 16, 8, 46, x, 360, 40, 48); } }
 const MB = [['I', () => openWin('bag'), 1], ['K', () => openWin('skill', 1), 1], ['M', () => mapTog()], ['L', () => { if (town) openQ(); else log('의뢰는 마을 게시판에서 받습니다', '#d9cfc0'); }, 1], ['Esc', () => escOpen()]]; let mbHit = null;
 cv.addEventListener('pointerdown', e => { if (scr || win || menu || ko || cut || going) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 640, y = (e.clientY - r.top) / r.height * 408, i = Math.floor((x - 275) / 18); if (Math.hypot(x - 588, y - 62) < 48) { e.preventDefault(); auto = false; mapTog(); return; } if (y < 366 || y > 402 || i < 0 || i > 4) return; e.preventDefault(); audio(); auto = false; mbHit = [i, tick]; MB[i][1](); });
-addEventListener('keydown', e => { if (e.repeat || scr || win || menu || ko || cut || going || dsel || e.ctrlKey || e.metaKey) return; if (e.code == 'KeyL') MB[3][1](); });
+addEventListener('keydown', e => { if (e.code == 'KeyL' && !e.repeat && !e.ctrlKey && !e.metaKey && !$('qst').hidden) { e.preventDefault(); closeQ(); return; } if (e.repeat || scr || win || menu || ko || cut || going || dsel || e.ctrlKey || e.metaKey) return; if (e.code == 'KeyL') MB[3][1](); });
 let tg = null;
 const itx = (s, x, y, c, z, al, o, k = -.22) => { g.save(); g.translate(x, y); g.transform(1, 0, k, 1, 0, 0); txt(s, 0, 0, c, z, al, o); g.restore(); };
 function foeBar(e) {
