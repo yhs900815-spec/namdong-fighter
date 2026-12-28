@@ -1888,7 +1888,7 @@ const SP0 = [], TWS = [{ n: '석남동 거리', w: 3680, r: [1, 60], p: 'town.we
 const shopTag = (s, a, b) => Object.assign(s, { nm: a, two: b });
 TWS[0].npc = []; TWS[1].npc = []; TWS[2].npc = [{ k: 'barista', x: 520, y: 311, n: '윤 사장', w: 'food' }, { k: 'toolman', x: 760, y: 311, n: '공 반장', w: 'iron' }, { k: 'lux', x: 1062, y: 311, n: '명 여사', w: 'pawn' }, { k: 'tick', x: 2622, y: 305, n: '승차권 발매기', w: 'tick' }];
 TWS[1].sp = [[128, '빈 빌라', '들여다보기', ['다 떠난 빌라다. 우편함에 고지서만 쌓였다.']], [392, '행복 슈퍼', '셔터 두드리기', ['그동안 감사했습니다. 주인 올림.', '셔터 아래로 고양이 밥그릇이 하나 남아 있다.']], [860, '공사 울타리', '살펴보기', ['가정 신도시 공사. 완공 예정일을 세 번 고쳐 적었다.']], [1330, '가정역 가는 길', '표지판 읽기', ['이 길로 쭉 가면 가정역. 여기부터는 공기가 다르다.']]];
-TWS[2].sp = [[160, '석남동 가는 길', '표지판 읽기', ['이 길로 가면 석남동. 해가 지기 전에 다녀오세요.']], shopTag([520, '아침 커피', '커피 사기', ['윤 사장'], () => openWin('food', 0, 1)], '윤 사장', '커피와 간식'), shopTag([760, '신도시 공구점', '장비 보기', ['공 반장'], () => openWin('iron', 0, 1)], '공 반장', '고급 무기와 방어구'), shopTag([1062, '중고 명품관', '사고팔기', ['명 여사'], () => openWin('pawn', 0, 1)], '명 여사', '사고팔기'), shopTag([1410, '유령 분양 상가', '안으로 들어가기', [''], () => openDg(['gs'])], '유령 분양 상가', '던전 입구'), [1713, '24시 찜질방', '문 두드리기', ['내부 수리 중. 곧 문을 엽니다.']], shopTag([1970, '동네 소식판', '의뢰 보기', ['']], '동네 소식판', '의뢰 보기'), [2190, '버스 정류장', '시간표 보기', ['석남동 방면. 배차 간격, 기다려 보면 압니다.']], shopTag([2494, '가정역 2번 출구', '던전 고르기', [''], () => openDg(NDK.filter(k => k != 'ug'))], '가정역 던전', '던전 입구 · 32레벨부터'), shopTag([2622, '승차권 발매기', '석남역으로 가기', [''], () => subwy(0)], '지하철', '석남역으로')];
+TWS[2].sp = [[160, '석남동 가는 길', '표지판 읽기', ['이 길로 가면 석남동. 해가 지기 전에 다녀오세요.']], shopTag([520, '아침 커피', '커피 사기', ['윤 사장'], () => openWin('food', 0, 1)], '윤 사장', '커피와 간식'), shopTag([760, '신도시 공구점', '장비 보기', ['공 반장'], () => openWin('iron', 0, 1)], '공 반장', '고급 무기와 방어구'), shopTag([1062, '중고 명품관', '사고팔기', ['명 여사'], () => openWin('pawn', 0, 1)], '명 여사', '사고팔기'), shopTag([1410, '유령 분양 상가', '안으로 들어가기', [''], () => openDg(['gs'])], '유령 분양 상가', '던전 입구'), [1713, '24시 찜질방', '문 두드리기', ['내부 수리 중. 곧 문을 엽니다.']], shopTag([1970, '동네 소식판', '의뢰 보기', ['']], '동네 소식판', '의뢰 보기'), [2190, '버스 정류장', '시간표 보기', ['석남동 방면. 배차 간격, 기다려 보면 압니다.']], shopTag([2494, '가정역 2번 출구', '던전 고르기', [''], () => openDg(NDK.filter(k => k != 'ug'))], '가정역 던전', '던전 입구 · 35레벨부터'), shopTag([2622, '승차권 발매기', '석남역으로 가기', [''], () => subwy(0)], '지하철', '석남역으로')];
 function setTown(i) { twn = TWS[i] ? i : 0; const t = TWS[twn]; if (!TWS[0].sp) { for (const [x, a, b] of [[872, '황 노인', '사고팔기'], [1336, '마강철', '무기'], [1416, '마동철', '방어구'], [1690, '순자 이모', '해장국'], [2196, '의뢰 게시판', '의뢰 보기']]) shopTag(SPOT.find(s => s[0] == x), a, b); { const q = SPOT.find(s => s[1] == '골목 계단'); q[2] = '골목길로 올라가기'; q[3] = null; q[4] = () => openDg(['al']); shopTag(q, '골목길', '던전 입구'); shopTag(SPOT.find(s => s[1] == '재개발 울타리'), '재개발 구역', '던전 입구'); SPOT.push(shopTag([540, '강남시장', '시장으로 들어가기', null, () => openDg(['mk'])], '강남시장', '던전 입구')); shopTag(SPOT.find(s => s[1] == '석남사거리'), '석남사거리', '던전 입구'); SPOT.push(shopTag([3549, '석남지하차도', '지하차도로 들어가기', null, () => openDg(['ug'])], '석남지하차도', '던전 입구'));  SPOT.push(shopTag([3112, '석남체육공원', '공원으로 들어가기', null, () => openDg(['pk'])], '체육공원', '던전 입구'), [2488, '석남역 2번 출구', '내려다보기', ['지하철역이다. 표는 바로 옆 발매기에서 살 수 있다.']]); } SPOT.push(shopTag([2628, '승차권 발매기', '가정역으로 가기', [''], () => subwy(2)], '지하철', '가정역으로')); NPC.push({ k: 'tick', x: 2628, y: 305, n: '승차권 발매기', w: 'tick' }); TWS[0].sp = SPOT.slice(); TWS[0].npc = NPC.slice(); TWS[2].sp.find(s => s[1] == '동네 소식판')[4] = openQ; } TW_ = t.w; tmap = TIM[twn] || tmap; mmT = null; SPOT.splice(0, SPOT.length, ...t.sp); NPC.splice(0, NPC.length, ...t.npc); }
 function goTown(i, x, y) { const f = P.f, st = P.st; toTown(x, i); if (y) P.y = y; if (me && i == 2) bag().wk = 1; P.f = f; P.st = st; if (me) sync(0); N.push({ s: TWS[i].n, t: 100, big: 1 }); }
 function subwy(i) { if (going || fade > 12) return; if (me && !bag().wk) { talk = { n: '승차권 발매기', l: ['가 본 적 없는 역은 표를 살 수 없다. 먼저 걸어서 가정역까지 가 보자.'], i: 0, t: 0 }; return; } if (me) { const b = bag(); if (b.g < 100) { log('차비 100원이 모자랍니다', '#ff8a6a'); return; } b.g -= 100; } uiS('gate', .9); goTown(i, 2560); log('지하철을 타고 왔습니다. 차비 100원', '#d9cfc0'); }
@@ -2347,7 +2347,7 @@ const ARM = {
   yjh: [['belt', '챔피언 벨트', 'long', 66, '#ffc84a', '#fff4d0', 68], ['gavel', '판결봉', 'heavy', 56, '#e89a5a', '#ffecd4'], ['knuck', '쇠 너클', 'light', 18, '#c8d8f0', '#ffffff', 0]],
   ksh: [['golf', '골프채', 'long', 70, '#d0dcf0', '#ffffff'], ['bagq', '한정판 쇼핑백', 'light', 44, '#ffd36a', '#fff6d8', 74], ['spoon', '거대한 순금 숟가락', 'heavy', 72, '#ffd34a', '#fff6d0']],
   jjw: [['clipb', '결재판', 'light', 38, '#6a90ff', '#e8eeff', -50], ['watch', '줄 달린 회중시계', 'long', 68, '#ffd36a', '#fff6d8', 66], ['syr', '특대 주사기', 'throw', 58, '#7ae89a', '#e8fff0', -24]] };
-const W0I = { hsb: 0, hmh: 2, hwu: 1, cmi: 0, hju: 2, jwu: 0, tya: 0, kjh: 0, yjh: 2, ksh: 0, jjw: 0, pyo: 0 }, WTIER = [['낡은', 1, 5, 1200], ['쓸 만한', 5, 15, 6500], ['튼튼한', 10, 26, 16000], ['이름난', 15, 38, 34000], ['명품', 20, 51, 64000], ['전설의', 25, 65, 120000], ['장인의', 25, 61, 98000], ['명장의', 30, 71, 150000], ['국보급', 35, 81, 220000]];
+const W0I = { hsb: 0, hmh: 2, hwu: 1, cmi: 0, hju: 2, jwu: 0, tya: 0, kjh: 0, yjh: 2, ksh: 0, jjw: 0, pyo: 0 }, WTIER = [['낡은', 1, 5, 1200], ['쓸 만한', 5, 15, 6500], ['튼튼한', 10, 26, 16000], ['이름난', 15, 38, 34000], ['명품', 20, 51, 64000], ['전설의', 25, 65, 120000], ['장인의', 25, 61, 98000], ['명장의', 30, 71, 150000], ['국보급', 35, 81, 220000], ['천하제일', 40, 91, 300000]];
 const WCLS = { heavy: 1.2, long: 1, light: .9, throw: .82, tool: 1 }, mkW = (k, i, o = {}) => { const [id, n, ty, len, c, c2, hold] = ARM[k][i]; return { k: id, gi: id, n, ty, ix: i, c, c2, dmg: WCLS[ty], r: ty == 'throw' ? -18 : len - 62 + (ty == 'long' ? 16 : 0), L: len, hold, src: k == 'pyo' ? 0 : k, ...o }; };
 for (const k in ARM) { CH[k].weap = ARM[k].map((_, i) => mkW(k, i)); JOBS[k].forEach((J, i) => { J.weapon = ARM[k][i][1]; J.w = i; }); CH[k].w0 = W0I[k]; }
 CH.pyo.weap.push({ k: 'lad', gi: 'lad', n: '불타는 구조 사다리', ty: 'tool', c: '#ff7a1e', c2: '#fff0a0', dmg: 1.4, r: 14, L: 76, fire: 1, src: 0 });
@@ -2430,22 +2430,22 @@ const B = {
   mtq4: { n: '멧돼지 어금니 팔찌', s: 'z', lv: 32, uq: 'mt', fx: 'bleed', atk: 12, crit: 3, p: 176000 },
   mtq5: { n: '막걸리 주전자 허리끈', s: 'v', lv: 32, uq: 'mt', fx: 'eat', def: 8, hp: 170, p: 176000 },
   mtq6: { n: '산신령의 가짜 수염', s: 'h', lv: 34, uq: 'mt', ek: 1, fx: 'luck', def: 12, mpr: 10, hp: 260, p: 384000 },
-  qah: { n: '네온 투구', s: 'h', lv: 28, def: 8, hp: 135, p: 58000 },
-  qat: { n: '네온 외투', s: 't', lv: 28, def: 12, hp: 250, p: 84000 },
-  qap: { n: '네온 바지', s: 'p', lv: 28, def: 8, hp: 175, p: 72000 },
-  qav: { n: '네온 허리띠', s: 'v', lv: 28, def: 6, atk: 2, hp: 112, p: 58000 },
-  qas: { n: '네온 장화', s: 's', lv: 28, def: 7, spd: 8, p: 58000 },
-  qan: { n: '네온 목걸이', s: 'n', lv: 28, mpr: 19, crit: 1, p: 58000 },
-  qaz: { n: '네온 팔찌', s: 'z', lv: 28, atk: 9, p: 58000 },
-  qar: { n: '네온 반지', s: 'r', lv: 28, atk: 8, mpr: 10, p: 58000 },
-  qbh: { n: '호피 투구', s: 'h', lv: 34, def: 10, hp: 171, p: 93500 },
-  qbt: { n: '호피 외투', s: 't', lv: 34, def: 15, hp: 318, p: 135500 },
-  qbp: { n: '호피 바지', s: 'p', lv: 34, def: 10, hp: 222, p: 116000 },
-  qbv: { n: '호피 허리띠', s: 'v', lv: 34, def: 8, atk: 3, hp: 142, p: 93500 },
-  qbs: { n: '호피 장화', s: 's', lv: 34, def: 9, spd: 9, p: 93500 },
-  qbn: { n: '호피 목걸이', s: 'n', lv: 34, mpr: 24, crit: 1, p: 93500 },
-  qbz: { n: '호피 팔찌', s: 'z', lv: 34, atk: 11, p: 93500 },
-  qbr: { n: '호피 반지', s: 'r', lv: 34, atk: 10, mpr: 13, p: 93500 },
+  qah: { n: '네온 투구', s: 'h', lv: 25, def: 8, hp: 127, p: 51000 },
+  qat: { n: '네온 외투', s: 't', lv: 25, def: 11, hp: 235, p: 74000 },
+  qap: { n: '네온 바지', s: 'p', lv: 25, def: 8, hp: 164, p: 63500 },
+  qav: { n: '네온 허리띠', s: 'v', lv: 25, def: 6, atk: 2, hp: 105, p: 51000 },
+  qas: { n: '네온 장화', s: 's', lv: 25, def: 7, spd: 8, p: 51000 },
+  qan: { n: '네온 목걸이', s: 'n', lv: 25, mpr: 18, crit: 1, p: 51000 },
+  qaz: { n: '네온 팔찌', s: 'z', lv: 25, atk: 8, p: 51000 },
+  qar: { n: '네온 반지', s: 'r', lv: 25, atk: 8, mpr: 9, p: 51000 },
+  qbh: { n: '호피 투구', s: 'h', lv: 30, def: 9, hp: 151, p: 73000 },
+  qbt: { n: '호피 외투', s: 't', lv: 30, def: 13, hp: 280, p: 105500 },
+  qbp: { n: '호피 바지', s: 'p', lv: 30, def: 9, hp: 196, p: 90500 },
+  qbv: { n: '호피 허리띠', s: 'v', lv: 30, def: 7, atk: 2, hp: 125, p: 73000 },
+  qbs: { n: '호피 장화', s: 's', lv: 30, def: 8, spd: 8, p: 73000 },
+  qbn: { n: '호피 목걸이', s: 'n', lv: 30, mpr: 21, crit: 1, p: 73000 },
+  qbz: { n: '호피 팔찌', s: 'z', lv: 30, atk: 10, p: 73000 },
+  qbr: { n: '호피 반지', s: 'r', lv: 30, atk: 9, mpr: 11, p: 73000 },
   qch: { n: '흑금 투구', s: 'h', lv: 40, def: 12, hp: 209, p: 139500 },
   qct: { n: '흑금 외투', s: 't', lv: 40, def: 19, hp: 388, p: 202000 },
   qcp: { n: '흑금 바지', s: 'p', lv: 40, def: 12, hp: 271, p: 173000 },
@@ -2466,10 +2466,13 @@ const B = {
   m3: { n: '지옥 초대장', j: 1, mt: 1, p: 4000, d: '던전을 고르는 창에서 쓰면 그 던전에 지옥의 손님이 나온다. 이기면 좋은 장비가 잘 나온다.' }, m1: { n: '강화용 고철', j: 1, mt: 1, p: 900, d: '형제철물에서 장비를 강화할 때 쓴다. 안 쓰는 장비를 분해하면 나온다.' }, m2: { n: '빛나는 쇳조각', j: 1, mt: 1, p: 6000, d: '10강부터 필요한 재료. 유니크와 에픽 장비를 분해하거나 보스에게서 나온다.' },
   j1: { n: '빈 병', j: 1, p: 160, d: '모으면 돈이 된다.' }, j2: { n: '구리 전선', j: 1, p: 600, d: '어디서 뜯어 온 전선. 출처는 묻지 말자.' }, j3: { n: '금니', j: 1, p: 2400, d: '싸우다 빠진 모양이다.' }, j4: { n: '폭주족 열쇠', j: 1, p: 1600, d: '오토바이는 없고 열쇠만 남았다.' } };
 const PXD = { nap: '가만히 서 있으면 체력이 조금씩 찬다.', eat: '적을 쓰러뜨릴 때마다 체력을 2% 채운다.', run: '20콤보를 넘기면 이동 속도가 20% 빨라진다.', push: '맞을 때 25% 확률로 주변 적을 밀쳐 낸다.', last: '체력이 다해도 한 번은 버틴다. 던전마다 한 번.', stun: '때릴 때 10% 확률로 적이 비틀거린다.', volt: '때릴 때 12% 확률로 번개가 떨어진다.', critmp: '치명타가 터지면 MP를 조금 채운다.', air: '공중에 뜬 적에게 피해를 30% 더 준다.', ice: '때릴 때 15% 확률로 적을 얼려 느리게 한다.', block: '맞을 때 15% 확률로 바가지가 대신 맞는다.', boss: '보스와 중간 보스에게 피해를 20% 더 준다.', cold: '느려진 적에게 피해를 25% 더 준다.', rich: '적을 쓰러뜨릴 때 15% 확률로 돈다발이 터진다.', burn: '때릴 때 15% 확률로 불을 붙인다.', dodge: '맞을 때 12% 확률로 살짝 피한다.', fast: '평타가 10% 빨라진다.', hot: '불붙은 적에게 피해를 25% 더 준다.', bang: '30콤보마다 주변이 폭발한다.', tough: '크게 맞아도 35% 확률로 넘어지지 않는다.', luck: '장비가 떨어질 확률이 25% 높다.', daze: '비틀거리는 적에게 피해를 30% 더 준다.', bleed: '때릴 때 12% 확률로 피를 흘리게 한다.', truck: '때릴 때 4% 확률로 하늘에서 철근이 떨어진다.', psn: '때릴 때 14% 확률로 중독시킨다. 세 번까지 겹친다.', frz: '때릴 때 7% 확률로 꽁꽁 얼린다. 얼린 적을 세게 때리면 깨지며 큰 피해를 준다.' }, WPX = ['burn', 'ice', 'volt', 'bleed', 'stun', 'psn', 'frz'];
+// 장비 레벨은 1, 5, 10, 15 ... 40. 전용 장비는 그 던전과 같은 레벨
+{ const UL = { pk: 1, hw: 5, mk: 10, al: 15, rb: 15, ug: 20, gs: 25, sn: 30, mt: 35, sp: 35, ph: 40 }, LL = { 8: 10, 16: 15, 22: 20 }; for (const k in B) { const b = B[k]; if (b.uq) b.lv = b.uq == 'pk' && b.ek ? 5 : UL[b.uq] ?? b.lv; else if (b.s && b.s != 'e' && LL[b.lv]) b.lv = LL[b.lv]; }
+  for (const k of ['h4', 'n4', 'p4', 'r6', 's4', 't4', 'v4', 'z4']) { const b = B[k]; b.lv = 5; b.p = b.p * 3; for (const q of ['atk', 'def', 'hp', 'mpr', 'crit', 'spd', 'gold']) if (b[q]) b[q] = Math.max(b[q] + 1, Math.round(b[q] * 1.6)); } }
 const UQ = {}; for (const k in B) if (B[k].uq) { B[k].ep = 1; B[k].d = B[k].fx ? PXD[B[k].fx] : '외상값까지 받아 낸다. 돈을 훨씬 많이 번다.'; (UQ[B[k].uq] ??= []).push(k); }
 for (const k in ARM) ARM[k].forEach((a, ix) => WTIER.forEach(([pre, lv, atk, p], t) => { B[a[0] + t] = { n: `${pre} ${a[1]}`, s: 'w', lv, atk, p, ic: a[0], own: k, ty: a[2], ix, c2: a[5] }; }));
 // [표시, 던전, 앞 이름, 레벨, 공격력, 값]. 25레벨짜리는 원래 있던 전설 무기
-const LEGD = [['L0', 'rb', '철거왕의', 18, 50, 90000], ['5', 'gs', '전설의', 25, 65, 160000], ['L1', 'ug', '렉카왕의', 22, 58, 130000], ['L2', 'mt', '산신령의', 34, 86, 320000], ['L3', 'sp', '막차의', 37, 94, 400000], ['L4', 'ph', '회장님의', 40, 104, 520000]], LEG = {}, trOf = b => B[b]?.leg ? 5 : Math.min(4, +b.slice(-1) || 0);
+const LEGD = [['L0', 'rb', '철거왕의', 15, 45, 70000], ['5', 'gs', '전설의', 25, 68, 170000], ['L1', 'ug', '렉카왕의', 20, 57, 130000], ['L2', 'mt', '산신령의', 35, 88, 320000], ['L3', 'sp', '막차의', 35, 91, 400000], ['L5', 'sn', '여사장의', 30, 78, 260000], ['L4', 'ph', '회장님의', 40, 104, 520000]], LEG = {}, trOf = b => B[b]?.leg ? 5 : Math.min(4, +b.slice(-1) || 0);
 const LEGF = { axe: 'hot', noz: 'cold', bar: 'fast', soju: 'psn', crate: 'bang', chair: 'daze', cash: 'rich', stamp: 'boss', case: 'critmp', shov: 'tough', baton: 'stun', scra: 'bleed', scarf: 'air', flyer: 'luck', maul: 'truck', blan: 'nap', asht: 'burn', slip: 'run', keyb: 'volt', head: 'push', mouse: 'ice', mic: 'stun', suit: 'push', popp: 'bang', gulbi: 'psn', pig: 'rich', calc: 'fast', belt: 'eat', gavel: 'boss', knuck: 'critmp', golf: 'air', bagq: 'luck', spoon: 'eat', clipb: 'daze', watch: 'frz', syr: 'psn' };
 for (const k in ARM) ARM[k].forEach((a, ix) => LEGD.forEach(([t, dn, pre, lv, atk, p]) => { const T = lv / 25, ty = a[2], S1 = { heavy: { hp: 44, def: 2 }, long: { hp: 26, def: 1, mpr: 5 }, light: { crit: 3, spd: 2 }, throw: { mpr: 9, crit: 2 } }[ty], o = {}; for (const q in S1) o[q] = Math.max(1, Math.round(S1[q] * T)); const m = { heavy: 1.05, long: 1, light: .96, throw: .97 }[ty];
   B[a[0] + t] = { ...(t == '5' ? B[a[0] + 5] : { s: 'w', ic: a[0] + 5, own: k, ty, ix, c2: a[5] }), n: `${pre} ${a[1]}`, lv, atk: Math.round(atk * m), p, ...o, ep: 1, leg: dn, fx: LEGF[a[0]], d: PXD[LEGF[a[0]]] }; ((LEG[dn] ??= {})[k] ??= []).push(a[0] + t); }));
@@ -2492,9 +2495,9 @@ const stat = it => { const o = stat0(it), a = upGain(it, it.u || 0); for (const 
 const stat0 = it => { const q = B[it.b], o = {}, m = GR[it.g][2]; for (const k of ['atk', 'def', 'hp', 'spd', 'mpr', 'crit', 'gold']) if (q[k]) o[k] = Math.round(q[k] * m); for (const [k, v] of it.o) o[k] = (o[k] || 0) + v; return o; };
 const price = it => Math.round(B[it.b].p * (B[it.b].s ? [1, 1.7, 3, 5.5, 5.5][it.g] : 1)), sellP = it => Math.max(10, Math.round(price(it) * (B[it.b].j ? B[it.b].mt ? .3 : 1 : .12) * (1 + (it.u || 0) * .12))), nm = it => (it.u ? `+${it.u} ` : '') + B[it.b].n;
 // 저장 글자로 바꾸기, 되돌리기
-const starter = k => ({ v: 2, jv: 1, g: 1000, it: [{ b: 'f1', g: 0, o: [], c: 5 }, { b: 'f3', g: 0, o: [], c: 2 }], eq: { t: { b: 't1', g: 0, o: [] }, s: { b: 's1', g: 0, o: [] }, ...(k ? { w: { b: ARM[k][W0I[k]][0] + 0, g: 0, o: [] } } : {}) }, meal: 0, ps: -1, pb: [], sk: {}, dn: { pk: 0, hw: 0, st: 0, mk: 0, al: 0, rb: 0, gs: 0, tw: 0, ug: 0, mt: 0, sp: 0, ph: 0 }, rk: {}, q: { a: {}, d: [], u: {} } });
+const starter = k => ({ v: 2, jv: 1, g: 1000, it: [{ b: 'f1', g: 0, o: [], c: 5 }, { b: 'f3', g: 0, o: [], c: 2 }], eq: { t: { b: 't1', g: 0, o: [] }, s: { b: 's1', g: 0, o: [] }, ...(k ? { w: { b: ARM[k][W0I[k]][0] + 0, g: 0, o: [] } } : {}) }, meal: 0, ps: -1, pb: [], sk: {}, dn: { pk: 0, hw: 0, st: 0, mk: 0, al: 0, rb: 0, gs: 0, tw: 0, ug: 0, sn: 0, mt: 0, sp: 0, ph: 0 }, rk: {}, q: { a: {}, d: [], u: {} } });
 const okIt = i => i && B[i.b] ? { b: i.b, g: B[i.b].s ? num(i.g, 0, 4, 0) | 0 : 0, o: B[i.b].s && Array.isArray(i.o) ? i.o.filter(q => ON[q?.[0]]).slice(0, 3).map(q => [q[0], num(q[1], 0, 300, 0) | 0]) : [], ...(B[i.b].own && WPX.includes(i.x) ? { x: i.x } : {}), ...(upSlot(B[i.b]) && i.u ? { u: num(i.u, 0, UMAX, 0) | 0 } : {}), ...(upSlot(B[i.b]) && i.uf ? { uf: num(i.uf, 0, 20, 0) | 0 } : {}), ...(B[i.b].s == 'w' && ELN[i.el] ? { el: i.el, ev: num(i.ev, 1, 40, 8) | 0 } : {}), ...(B[i.b].s ? {} : { c: num(i.c, 1, 99, 1) | 0 }), ...(Number.isInteger(i.p) && i.p >= 0 && i.p < 200 ? { p: i.p } : {}) } : null;
-const bagIn = s => { let d; try { d = typeof s == 'string' ? JSON.parse(s) : null; } catch { } if (!d || typeof d != 'object') return starter(); const eq = {}; for (const i of Object.values(d.eq || {}).map(okIt)) if (i && B[i.b].s) eq[B[i.b].s] = i; if (d.v != 2) { const tr = i => i ? (B[i.b].lv > 15 ? 2 : B[i.b].lv > 7 ? 1 : 0) : -1, put = (s, l, i) => { const t = tr(i); if (t >= 0 && !eq[s]) eq[s] = { b: l[t], g: i.g, o: [] }; }, a = eq.t || eq.p, c = eq.r || eq.n; put('h', ['h1', 'h2', 'h3'], a); put('v', ['v1', 'v2', 'v3'], a); put('n', ['n1', 'r2', 'r3'], c); put('z', ['z1', 'z2', 'z3'], c); put('r', ['r1', 'r4', 'r5'], c); } const O_ = v => v && typeof v == 'object' && !Array.isArray(v) ? v : {}, dn = {}, rk = {}, q = { a: {}, d: [], u: {} }; for (const k of ['pk', 'hw', 'st', 'mk', 'al', 'rb', 'gs', 'tw', 'ug', 'mt', 'sp', 'ph']) { dn[k] = num(O_(d.dn)[k], 0, 3, 0) | 0; if (O_(d.rk)[k] != null) rk[k] = num(d.rk[k], 0, 7, 7) | 0; } for (const k in O_(O_(d.q).a)) if (QS[k]) q.a[k] = num(d.q.a[k], 0, QS[k].c, 0) | 0; q.d = (Array.isArray(O_(d.q).d) ? d.q.d : []).filter(k => QS[k]); for (const k in O_(O_(d.q).u)) if (QS[k] && Array.isArray(d.q.u[k])) q.u[k] = d.q.u[k].filter(v => KIND[v]).slice(0, 4); return { v: 2, jv: d.jv ? 1 : 0, lp: num(d.lp, 0, 50, 0) | 0, dw: num(d.dw, 0, 1e6, 0) | 0, tf: num(d.tf, 0, 30, 0) | 0, gl: NT(d.gl), hw: num(d.hw, 0, 1e6, 0) | 0, dn, rk, q, fl: (Array.isArray(d.fl) ? d.fl : []).map(f => ({ w: num(f?.w, 0, 2, 0) | 0, x: num(f?.x, 30, 3234, 100) | 0, y: num(f?.y, 326, 400, 340) | 0, i: okIt(f?.i) })).filter(f => f.i).slice(-30), fd: Object.fromEntries((Array.isArray(d.fd) ? d.fd : Object.keys(O_(d.fd))).filter(k => B[k]?.uq).map(k => [k, 1])), py: num(d.py, 0, 40, 0) | 0, g: num(d.g, 0, 1e9, 0) | 0, it: (Array.isArray(d.it) ? d.it : []).map(okIt).filter(Boolean).slice(0, CAP * 3), eq, meal: d.meal ? 1 : 0, sk: Object.fromEntries(Object.entries(d.sk && typeof d.sk == 'object' ? d.sk : {}).filter(([k, v]) => /^\w{1,12}$/.test(k) && v > 0).slice(0, 40).map(([k, v]) => [k, num(v, 0, 10, 0) | 0])), ps: num(d.ps, -1, 1e6, -1) | 0, pl: num(d.pl, 0, 30, 0) | 0, pb: Array.isArray(d.pb) ? d.pb.map(Number).filter(Number.isInteger).slice(0, 9) : [] }; };
+const bagIn = s => { let d; try { d = typeof s == 'string' ? JSON.parse(s) : null; } catch { } if (!d || typeof d != 'object') return starter(); const eq = {}; for (const i of Object.values(d.eq || {}).map(okIt)) if (i && B[i.b].s) eq[B[i.b].s] = i; if (d.v != 2) { const tr = i => i ? (B[i.b].lv > 15 ? 2 : B[i.b].lv > 7 ? 1 : 0) : -1, put = (s, l, i) => { const t = tr(i); if (t >= 0 && !eq[s]) eq[s] = { b: l[t], g: i.g, o: [] }; }, a = eq.t || eq.p, c = eq.r || eq.n; put('h', ['h1', 'h2', 'h3'], a); put('v', ['v1', 'v2', 'v3'], a); put('n', ['n1', 'r2', 'r3'], c); put('z', ['z1', 'z2', 'z3'], c); put('r', ['r1', 'r4', 'r5'], c); } const O_ = v => v && typeof v == 'object' && !Array.isArray(v) ? v : {}, dn = {}, rk = {}, q = { a: {}, d: [], u: {} }; for (const k of ['pk', 'hw', 'st', 'mk', 'al', 'rb', 'gs', 'tw', 'ug', 'sn', 'mt', 'sp', 'ph']) { dn[k] = num(O_(d.dn)[k], 0, 3, 0) | 0; if (O_(d.rk)[k] != null) rk[k] = num(d.rk[k], 0, 7, 7) | 0; } for (const k in O_(O_(d.q).a)) if (QS[k]) q.a[k] = num(d.q.a[k], 0, QS[k].c, 0) | 0; q.d = (Array.isArray(O_(d.q).d) ? d.q.d : []).filter(k => QS[k]); for (const k in O_(O_(d.q).u)) if (QS[k] && Array.isArray(d.q.u[k])) q.u[k] = d.q.u[k].filter(v => KIND[v]).slice(0, 4); return { v: 2, jv: d.jv ? 1 : 0, lp: num(d.lp, 0, 50, 0) | 0, dw: num(d.dw, 0, 1e6, 0) | 0, tf: num(d.tf, 0, 30, 0) | 0, gl: NT(d.gl), hw: num(d.hw, 0, 1e6, 0) | 0, dn, rk, q, fl: (Array.isArray(d.fl) ? d.fl : []).map(f => ({ w: num(f?.w, 0, 2, 0) | 0, x: num(f?.x, 30, 3234, 100) | 0, y: num(f?.y, 326, 400, 340) | 0, i: okIt(f?.i) })).filter(f => f.i).slice(-30), fd: Object.fromEntries((Array.isArray(d.fd) ? d.fd : Object.keys(O_(d.fd))).filter(k => B[k]?.uq).map(k => [k, 1])), py: num(d.py, 0, 40, 0) | 0, g: num(d.g, 0, 1e9, 0) | 0, it: (Array.isArray(d.it) ? d.it : []).map(okIt).filter(Boolean).slice(0, CAP * 3), eq, meal: d.meal ? 1 : 0, sk: Object.fromEntries(Object.entries(d.sk && typeof d.sk == 'object' ? d.sk : {}).filter(([k, v]) => /^\w{1,12}$/.test(k) && v > 0).slice(0, 40).map(([k, v]) => [k, num(v, 0, 10, 0) | 0])), ps: num(d.ps, -1, 1e6, -1) | 0, pl: num(d.pl, 0, 30, 0) | 0, pb: Array.isArray(d.pb) ? d.pb.map(Number).filter(Number.isInteger).slice(0, 9) : [] }; };
 const bag = () => me?.bag;
 function stow(it) { const b = bag(), q = B[it.b]; if (!q.s) { const e = b.it.find(i => i.b == it.b && i.c < 99); if (e) { const n = Math.min(99 - e.c, it.c); e.c += n; it.c -= n; if (!it.c) return true; } } if (full(it.b)) return false; b.it.push(it); return true; }
 const log = (s, c = '#e8e0d0') => { if (me) chAdd(s, c); LG.push({ s, c, t: 170 }); if (LG.length > 5) LG.shift(); };
@@ -2549,8 +2552,8 @@ const SETS = {
   wg: { n: '백금 세트', it: ['n7', 'z7', 'r9'], b: [[3, { atk: 9, mpr: 12, crit: 3 }, []]] },
   ug: { n: '불법 견인 세트', it: UQ.ug, b: [[3, { hp: 150, atk: 6 }, []], [5, { atk: 17, def: 5, hp: 210 }, ["truck", "tough"]]] },
   mt: { n: '산악회 정상 세트', it: UQ.mt, b: [[3, { spd: 6, hp: 220 }, []], [5, { atk: 27, crit: 7, hp: 280 }, ["bleed", "eat"]]] },
-  qa: { n: '네온 세트', it: ['qah', 'qat', 'qap', 'qav', 'qas', 'qan', 'qaz', 'qar'], b: [[3, { atk: 9, hp: 150 }, []], [6, { atk: 17, def: 7, crit: 5, hp: 280 }, ['critmp']]] },
-  qb: { n: '호피 세트', it: ['qbh', 'qbt', 'qbp', 'qbv', 'qbs', 'qbn', 'qbz', 'qbr'], b: [[3, { atk: 11, hp: 190 }, []], [6, { atk: 22, def: 9, crit: 6, hp: 280 }, ['critmp']]] },
+  qa: { n: '네온 세트', it: ['qah', 'qat', 'qap', 'qav', 'qas', 'qan', 'qaz', 'qar'], b: [[3, { atk: 8, hp: 141 }, []], [6, { atk: 16, def: 7, crit: 5, hp: 280 }, ['critmp']]] },
+  qb: { n: '호피 세트', it: ['qbh', 'qbt', 'qbp', 'qbv', 'qbs', 'qbn', 'qbz', 'qbr'], b: [[3, { atk: 10, hp: 168 }, []], [6, { atk: 19, def: 8, crit: 6, hp: 280 }, ['critmp']]] },
   qc: { n: '흑금 세트', it: ['qch', 'qct', 'qcp', 'qcv', 'qcs', 'qcn', 'qcz', 'qcr'], b: [[3, { atk: 14, hp: 232 }, []], [6, { atk: 26, def: 11, crit: 8, hp: 280 }, ['critmp']]] },
   gd: { n: '기동대 세트', it: ['h7', 't7', 'p7', 'v7', 's7'], b: [[3, { hp: 110, def: 2 }, []], [5, { hp: 240, def: 5, spd: 4 }, ['tough']]] } };
 const SETOF = {}; for (const k in SETS) for (const i of SETS[k].it) SETOF[i] = k;
@@ -2791,7 +2794,7 @@ function koDraw() {
 function lootDraw(f, x) { const z = Math.max(0, 90 - Math.max(0, f.t) * 4), hi = f.it.g; if (f.t < 0) return; g.globalCompositeOperation = 'lighter'; g.fillStyle = f.c; if (hi || B[f.it.b].ep) for (let i = 0; i < 5; i++) { g.globalAlpha = (.05 + hi * .02) + .03 * Math.sin(tick / 9); const h = [0, 90, 150, 240, 340][hi]; g.fillRect((x - 11 + i * 2.2) | 0, (f.y - h) | 0, (22 - i * 4.4) | 0, h); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; shadow(x, f.y, z, 13); const a = GM['d/' + icN(f.it).slice(2)], bob = z ? 0 : Math.sin((tick + f.x) * .08) * 1.5; gicon('d/' + icN(f.it).slice(2), x, f.y - a[3] / 2 - z - 1 + bob, 40); if (hi > 2 && !z && !calm) { g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 8; i++) { const u = (tick * .012 + i / 8) % 1, X = x + Math.sin(i * 2.4 + tick * .03) * (16 - u * 8); g.globalAlpha = (1 - u) * .9; g.fillStyle = i % 3 ? f.c : '#fff'; g.fillRect(X | 0, f.y - u * 150 | 0, 2, i % 2 ? 6 : 3); } for (let i = 0; i < 10; i++) { const A_ = i * .628 + tick * .014; g.globalAlpha = .5; g.fillStyle = f.c; g.fillRect(x + Math.cos(A_) * 34 | 0, f.y + Math.sin(A_) * 11 | 0, 3, 2); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; } if (!z) { wtx(f.s, x, f.y - a[3] - 18, f.c, 11, 'center'); if (hi > 1) wtx(GR[hi][0], x, f.y - a[3] - 34, hi > 2 && tick % 40 < 20 ? '#fff' : f.c, 11, 'center'); } }
 
 // ---------- 던전 고르기와 석남체육공원 ----------
-let mbim, mbwh; const NDK = ['ug', 'mt'], NDF = { ug: 4, mt: 5, sp: 6, ph: 7 }, NDM = {}, NDW = {}, NDB = {}, NDP = {}, ndAll = async () => { for (const k of NDK) await ndLoad(k); }, ND0 = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
+let mbim, mbwh; const NDK = ['ug', 'mt'], NDF = { sn: 8, ug: 4, mt: 5, sp: 6, ph: 7 }, NDM = {}, NDW = {}, NDB = {}, NDP = {}, ndAll = async () => { for (const k of NDK) await ndLoad(k); }, ND0 = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
 // 새 던전 그림은 처음에 다 받지 않고 뒤에서 하나씩 받음
 const ndLoad = k => NDP[k] ??= Promise.all([load(k + '.webp'), load(k + '_e.webp')]).then(([b, i]) => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const w = c.getContext('2d'); w.drawImage(i, 0, 0); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, c.width, c.height); NDB[k] = b; NDM[NDF[k]] = i; NDW[NDF[k]] = c; }).catch(() => { delete NDP[k]; });
 const pkI = (p, w) => p[6] > 3 ? (w ? NDW : NDM)[p[6]] || ND0 : p[6] == 3 ? w ? mbwh : mbim : p[6] == 2 ? w ? gswh : gsim : p[6] ? w ? pkwh2 : pkim2 : w ? pkwh : pkim;
@@ -3110,7 +3113,7 @@ Object.assign(DGS, {
       [['mc', 340, 260], ['fs', 430, 324], ['gr', 520, 262], ['hg', 595, 322]],
       [['gs', 470, 284], ['fs', 575, 326]],
       [['nScale', 470, 284], ['fs', 380, 326], ['fs', 570, 256]], [['nDeal', 470, 284], ['hg', 380, 322], ['mc', 570, 258]]] },
-  al: { n: '석남동 골목길', s: '캣맘과 일진, 목줄 안 한 개가 차지한 뒷골목', lv: 14, boss: '골목 대모 나비엄마', w: 5824, boss0: 4, par: 180, bk: 'dm', names: ['빌라 골목', '하얀 담장길', '금연 구역', '고양이 급식소', '나비 빌라 주차장', '빌라 옥상', '사료 창고'],
+  al: { n: '석남동 골목길', s: '캣맘과 일진, 목줄 안 한 개가 차지한 뒷골목', lv: 15, boss: '골목 대모 나비엄마', w: 5824, boss0: 4, par: 180, bk: 'dm', names: ['빌라 골목', '하얀 담장길', '금연 구역', '고양이 급식소', '나비 빌라 주차장', '빌라 옥상', '사료 창고'],
     map: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [2, 0], [3, 0]], up: { 2: [5, 590], 3: [6, 270] }, to: { 5: 2, 6: 3 },
     rooms: [[['ij', 400, 262, 1], ['dg', 500, 316], ['ct', 580, 280]],
       [['dg', 390, 256], ['ij', 450, 326, 1], ['ct', 530, 270], ['dg', 595, 312]],
@@ -3118,7 +3121,7 @@ Object.assign(DGS, {
       [['ct', 360, 262], ['dg', 430, 326], ['ct', 520, 262], ['dg', 590, 304]],
       [['dm', 470, 284], ['ij', 575, 326]],
       [['nButt', 470, 284], ['ij', 380, 326, 1], ['ij', 570, 256, 1]], [['nFeed', 470, 284], ['dg', 380, 322], ['dg', 570, 256]]] } });
-DGS.rb = { n: '재개발 구역', s: '다 떠난 동네에 용역과 고물 장수만 남았다', lv: 16, boss: '철거반장', w: 5824, boss0: 4, par: 190, bk: 'cg', names: ['구역 입구', '철거 예정 골목', '고물상 마당', '천막 농성장', '철거 현장', '빈집 안', '들개 공터'],
+DGS.rb = { n: '재개발 구역', s: '다 떠난 동네에 용역과 고물 장수만 남았다', lv: 15, boss: '철거반장', w: 5824, boss0: 4, par: 190, bk: 'cg', names: ['구역 입구', '철거 예정 골목', '고물상 마당', '천막 농성장', '철거 현장', '빈집 안', '들개 공터'],
     map: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [2, 0], [3, 0]], up: { 2: [5, 779], 3: [6, 730] }, to: { 5: 2, 6: 3 },
     rooms: [[['yg', 430, 262], ['yg', 520, 318], ['wd', 590, 284]],
       [['gm', 400, 256], ['yg', 470, 322], ['wd', 560, 262], ['yg', 600, 312]],
@@ -3126,7 +3129,7 @@ DGS.rb = { n: '재개발 구역', s: '다 떠난 동네에 용역과 고물 장�
       [['ab', 420, 262], ['ab', 540, 316], ['yg', 480, 290], ['gm', 610, 256]],
       [['cg', 480, 284], ['yg', 585, 326]],
       [['nCap', 470, 284], ['yg', 380, 326], ['yg', 570, 256]], [['nAlpha', 470, 284], ['wd', 380, 322], ['wd', 570, 256]]] };
-DGS.gs = { n: '유령 분양 상가', s: '분양 완료라는데 불 켜진 가게가 하나도 없다', lv: 22, boss: '분양소장 완판왕', w: 5824, boss0: 4, par: 200, bk: 'wp', names: ['1층 로비', '마네킹 거리', '중앙 홀', '지하 주차장', '분양 사무실', '창고', '꼭대기 층'],
+DGS.gs = { n: '유령 분양 상가', s: '분양 완료라는데 불 켜진 가게가 하나도 없다', lv: 25, boss: '분양소장 완판왕', w: 5824, boss0: 4, par: 200, bk: 'wp', names: ['1층 로비', '마네킹 거리', '중앙 홀', '지하 주차장', '분양 사무실', '창고', '꼭대기 층'],
     map: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [1, 0], [3, 0]], up: { 1: [5, 416], 3: [6, 416] }, to: { 5: 1, 6: 3 },
     rooms: [[['bj', 430, 262], ['bj', 540, 318], ['ty', 600, 282]],
       [['mq', 340, 256, 1], ['mq', 420, 326, 1], ['mq', 510, 262, 1], ['mq', 590, 318, 1], ['bj', 620, 284]],
@@ -3142,7 +3145,7 @@ DGS.ug = { n: '석남지하차도', s: '사고 난 차는 많은데 주인이 �
       [['road', 420, 266], ['hook', 500, 322], ['road', 590, 262], ['spray', 630, 320]],
       [['tow', 500, 288]],
       [['nTag', 470, 284], ['spray', 370, 326], ['spray', 590, 258]], [['nRage', 480, 284], ['rat', 380, 322], ['rat', 420, 256], ['rat', 590, 306]]] };
-DGS.mt = { n: '철마산 산길', s: '산신령이 나온다는 소문에 등산객이 돈을 바친다', lv: 32, boss: '가짜 산신령', w: 5824, boss0: 4, par: 220, bk: 'sage', names: ['등산로 입구', '소나무 고개', '돌탑 고개', '막걸리 쉼터', '산신령 제단', '약수터', '버려진 군 초소'],
+DGS.mt = { n: '철마산 산길', s: '산신령이 나온다는 소문에 등산객이 돈을 바친다', lv: 35, boss: '가짜 산신령', w: 5824, boss0: 4, par: 220, bk: 'sage', names: ['등산로 입구', '소나무 고개', '돌탑 고개', '막걸리 쉼터', '산신령 제단', '약수터', '버려진 군 초소'],
     map: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [1, 0], [3, 0]], up: { 1: [5, 416], 3: [6, 416] }, to: { 5: 1, 6: 3 },
     rooms: [[['hiker', 420, 264], ['hiker', 500, 322], ['herb', 600, 286]],
       [['bike', 460, 290], ['hiker', 400, 262], ['boar', 610, 320]],
@@ -3411,7 +3414,7 @@ function rivStep(e) {
 }
 function rivDraw(e, cx) { const q = e.bot; if (!q.A || !q.P) return; g.save(); if (e.dead) g.globalAlpha = Math.max(0, 1 - e.t / 40); asPeer(q, () => { if (P.beam) water(P.beam, cx); peerBody(q, cx); if (e.flash > 2) { g.globalCompositeOperation = 'lighter'; const n = P.k + '/' + pose(P); spr(n, P.x - cx, P.y - P.z, P.f, 1, .5); g.globalCompositeOperation = 'source-over'; } }); g.restore(); }
 // ---- 희망고시원 30층 ----
-DGS.tw = { n: '희망고시원 30층', s: '층마다 다른 손님. 다섯 층마다 기록이 남는다', lv: 18, boss: '층마다 다름', w: 832, boss0: 0, par: 900, bk: 'cg', names: ['1층'], map: [[0, 0]], up: {}, to: {}, rooms: [[]] };
+DGS.tw = { n: '희망고시원 30층', s: '층마다 다른 손님. 다섯 층마다 기록이 남는다', lv: 20, boss: '층마다 다름', w: 832, boss0: 0, par: 900, bk: 'cg', names: ['1층'], map: [[0, 0]], up: {}, to: {}, rooms: [[]] };
 const TWP = [['iljin', 'drunk2', 'bum', 'hg', 'mc'], ['ct', 'ij', 'kb', 'fs', 'dg'], ['yg', 'gm', 'wd', 'gr'], ['bj', 'mq', 'ty', 'gd', 'ht']], TWN = ['nNap', 'nBolt', 'nScale', 'nButt', 'nCap', 'nAlpha', 'nDoll', 'nLien'];
 const twHp = f => 1 + f * .055, twBase = () => Math.min(26, ((bag()?.tf || 0) / 5 | 0) * 5 + 1);
 function twSpawn() { room = 0; clear = 0; goT = 0; E = []; done = []; const f = TWR.f, L = TWP[Math.min(3, (f - 1) / 8 | 0)], m = twHp(f), pk = seedR('tw' + f + (me?.id || '') + (me?.runs || 0)); DGS.tw.names[0] = f + '층'; const put = (k, i, n) => { mob(k, 470 + (i % 2) * 130 + pk() * 40, 300 + i * 118 / Math.max(1, n - 1) | 0, m); };
