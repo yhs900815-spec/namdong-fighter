@@ -2149,9 +2149,8 @@ function leave(q) { if (!NET.pt) return; if (!q) nsay({ t: 'bye', q: NET.pt }); 
 function soloMob() { for (const e of E) if (e.net) { e.net = 0; e.wait = 60; if (e.st == 'atk') { e.st = 'idle'; e.t = 0; } } if (!E.length && !clear && !done.includes(room)) spawn0(room); }
 const tid = () => Math.random().toString(36).slice(2, 9);
 // ---------- 채팅 ----------
-const EMO = ['안녕!', 'ㅋㅋㅋㅋ', '고마워', '도와줘!', '가자!', '미안...'], cTx = v => typeof v == 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e]/g, ' ').trim().slice(0, 50) : '';
-const chEl = document.createElement('form'); chEl.id = 'chat'; chEl.hidden = true; chEl.innerHTML = '<div></div><p><input maxlength="50" autocomplete="off" aria-label="할 말" placeholder="할 말을 쓰고 Enter"><button>보내기</button></p>'; document.getElementById('view').append(chEl); const chIn = chEl.querySelector('input'); let chT = 0;
-EMO.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => { chSay(s); chat(0); }; chEl.firstChild.append(b); });
+const cTx = v => typeof v == 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e]/g, ' ').trim().slice(0, 50) : '';
+const chEl = document.createElement('form'); chEl.id = 'chat'; chEl.hidden = true; chEl.innerHTML = '<p><input maxlength="50" autocomplete="off" aria-label="할 말" placeholder="할 말을 쓰고 Enter"><button>보내기</button></p>'; document.getElementById('view').append(chEl); const chIn = chEl.querySelector('input'); let chT = 0;
 const chat = on => { if (on && (scr || !me || menu || ko || cut || win || dsel || TRD)) return; chEl.hidden = !on; for (const k in keys) keys[k] = 0; if (on) { P.run = 0; chIn.value = ''; chIn.focus({ preventScroll: true }); } else cv.focus({ preventScroll: true }); };
 function chSay(s) { s = cTx(s); if (!s || !me) return; const n = Date.now(); if (n - chT < 600) return; chT = n; P.say = s; P.sayT = 230; log(`${me.name}: ${s}`, '#ffffff'); if (NET.on) nsay({ t: 'ch', s }); uiS('talk', .7); }
 chEl.onsubmit = e => { e.preventDefault(); chSay(chIn.value); chat(0); }; for (const n of ['keydown', 'keyup']) chIn.addEventListener(n, e => { e.stopPropagation(); if (n == 'keydown' && e.key == 'Escape') chat(0); });
