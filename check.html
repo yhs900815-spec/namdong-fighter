@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>남동앤파이터 연결 점검</title>
+<style>body{margin:0;background:#14101c;color:#f3ead6;font:16px/1.6 sans-serif;display:grid;justify-items:center}main{width:min(520px,calc(100vw - 32px));padding:28px 0}h1{font-size:22px;margin:0 0 8px}#s{font-size:22px;font-weight:700;padding:16px;border:2px solid #a87430;background:#1f1829;margin:16px 0}#s.ok{border-color:#5fd07a;color:#8af0a0}#s.no{border-color:#e0705a;color:#ff9a7a}pre{white-space:pre-wrap;font:14px/1.6 sans-serif;color:#cfc4dc}#gate{display:none!important}</style>
+<main><h1>남동앤파이터 연결 점검</h1>둘이서 동시에 이 페이지를 열어 두세요. 게임과 같은 방법으로 서로 이어지는지 봅니다. 로그인은 필요 없습니다.<div id="s" role="status">연결하는 중</div><pre id="l"></pre></main>
+<script>
+(async () => {
+  const id = Math.random().toString(36).slice(2, 7), T0 = Date.now(), $ = i => document.getElementById(i), log = s => { $('l').textContent = `${((Date.now() - T0) / 1e3).toFixed(1)}초  ${s}\n` + $('l').textContent; };
+  const mem = { ndf_auto: JSON.stringify({ n: '손님' + id, r: 'x', u: 'chk' + id }) }, store = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  const fake = async u => { const tok = String(u).includes('securetoken'); return { ok: tok, status: tok ? 200 : 404, json: async () => tok ? { id_token: 'x', refresh_token: 'x', expires_in: '3600', user_id: 'chk' + id } : {} }; };
+  const src = (await (await fetch('online.js?c=' + T0)).text()).replace("'namdong-fighter-w1'", "'namdong-fighter-chk1'");
+  new Function('localStorage', 'fetch', src)(store, fake);
+  const r = await window.claude.use('room'); let n = 0, got = 0, last = 0; log('내 이름: 손님' + id);
+  r.on('n', m => { const d = m.data; if (d.t == 'ch') { got++; last = Date.now(); log(`받은 채팅: ${d.s}`); r.emit('n', { t: 'ak', to: m.peer, at: d.at }); } else if (d.t == 'ak') log(`내 채팅이 상대에게 도착 (왕복 ${Date.now() - d.at}ms)`); });
+  r.onPeers(c => { const k = c.peers.filter(p => !p.sameTab).length; if (k != n) { log(k > n ? '상대가 들어옴' : '상대가 나감'); n = k; } });
+  await r.presence({ v: 1, l: 't0', nm: '손님' + id }); let up = null, i = 0;
+  setInterval(() => { const u = r.connected(); if (u !== up) { up = u; log(u ? (r._.host ? '연결 서버 준비됨 (내가 방장)' : '방장과 직접 연결됨') : '연결 시도 중'); } r.presence({ t: Date.now() }); if (n && ++i % 4 == 1) r.emit('n', { t: 'ch', s: `손님${id}의 ${++i}번째 말`, at: Date.now() });
+    const e = $('s'), ok = n && got; e.className = ok ? 'ok' : r.far() ? 'no' : ''; e.textContent = ok ? '정상: 서로 연결되고 채팅도 옵니다' : r.far() ? '연결 안 됨: 상대는 있는데 두 인터넷이 직접 이어지지 않습니다' : u ? '서버 연결됨. 상대를 기다리는 중' : '연결하는 중'; }, 1000);
+})().catch(e => { document.getElementById('s').textContent = '오류: ' + e.message; });
+</script></html>
