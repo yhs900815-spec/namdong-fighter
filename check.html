@@ -5,9 +5,9 @@
 (async () => {
   const id = Math.random().toString(36).slice(2, 7), T0 = Date.now(), $ = i => document.getElementById(i), log = s => { $('l').textContent = `${((Date.now() - T0) / 1e3).toFixed(1)}초  ${s}\n` + $('l').textContent; };
   const mem = { ndf_auto: JSON.stringify({ n: '손님' + id, r: 'x', u: 'chk' + id }) }, store = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
-  const fake = async u => { const tok = String(u).includes('securetoken'); return { ok: tok, status: tok ? 200 : 404, json: async () => tok ? { id_token: 'x', refresh_token: 'x', expires_in: '3600', user_id: 'chk' + id } : {} }; };
+  const fake = async (u, o) => { const tok = String(u).includes('securetoken'), put = o?.method == 'PATCH'; return { ok: tok || put, status: tok || put ? 200 : 404, json: async () => tok ? { id_token: 'x', refresh_token: 'x', expires_in: '3600', user_id: 'chk' + id } : put ? { updateTime: 'x' } : {} }; };   // 저장 서버에는 아무것도 보내지 않음
   const src = (await (await fetch('online.js?c=' + T0)).text()).replace("'namdong-fighter-w1'", "'namdong-fighter-chk1'");
-  new Function('localStorage', 'fetch', src)(store, fake);
+  window.__onl = 1; new Function('localStorage', 'fetch', src)(store, fake);
   const r = await window.claude.use('room'); let n = 0, got = 0, last = 0; log('내 이름: 손님' + id);
   r.on('n', m => { const d = m.data; if (d.t == 'ch') { got++; last = Date.now(); log(`받은 채팅: ${d.s}`); r.emit('n', { t: 'ak', to: m.peer, at: d.at }); } else if (d.t == 'ak') log(`내 채팅이 상대에게 도착 (왕복 ${Date.now() - d.at}ms)`); });
   r.onPeers(c => { const k = c.peers.filter(p => !p.sameTab).length; if (k != n) { log(k > n ? '상대가 들어옴' : '상대가 나감'); n = k; } });
